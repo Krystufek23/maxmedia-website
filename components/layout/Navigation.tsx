@@ -4,17 +4,29 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { Container } from "../ui";
 
-const navLinks = [
-  { href: "#uvod", label: "Úvod" },
-  { href: "#o-nas", label: "O nás" },
-  { href: "#tym", label: "Tým" },
-  { href: "#sluzby", label: "Služby" },
-  { href: "#reference", label: "Reference" },
-  { href: "#kontakt", label: "Kontakt" },
+// Links point to "/#…" so they also work from subpages (cookies, Z praxe).
+const baseLinks = [
+  { href: "/#uvod", label: "Úvod" },
+  { href: "/#o-nas", label: "O nás" },
+  { href: "/#tym", label: "Tým" },
+  { href: "/#sluzby", label: "Služby" },
+  { href: "/#reference", label: "Reference" },
+  { href: "/#kontakt", label: "Kontakt" },
 ];
 
-export function Navigation() {
-  const [isScrolled, setIsScrolled] = useState(false);
+interface NavigationProps {
+  /** Show the "Z praxe" link (only once at least one article is published). */
+  showArticles?: boolean;
+  /** Subpages have a white background: always use the light (scrolled) header. */
+  solid?: boolean;
+}
+
+export function Navigation({ showArticles = false, solid = false }: NavigationProps) {
+  const navLinks = showArticles
+    ? [...baseLinks.slice(0, 5), { href: "/z-praxe", label: "Z praxe" }, baseLinks[5]]
+    : baseLinks;
+  const [scrolled, setIsScrolled] = useState(false);
+  const isScrolled = solid || scrolled;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -37,7 +49,7 @@ export function Navigation() {
       <Container>
         <nav className="flex items-center justify-between">
           {/* Logo - switch between normal and inverse version */}
-          <a href="#uvod" className="relative z-10 block h-10">
+          <a href="/#uvod" className="relative z-10 block h-10">
             {/* Logo for light background (when scrolled) */}
             <Image
               src="/images/logo.png"
@@ -80,7 +92,7 @@ export function Navigation() {
 
           {/* CTA Button */}
           <a
-            href="#kontakt"
+            href="/#kontakt"
             className="hidden md:inline-flex items-center justify-center px-6 py-2.5 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition-all duration-300 hover:shadow-glow"
           >
             Kontaktujte nás
@@ -136,7 +148,7 @@ export function Navigation() {
                 </a>
               ))}
               <a
-                href="#kontakt"
+                href="/#kontakt"
                 onClick={() => setIsMobileMenuOpen(false)}
                 className="mt-4 px-8 py-3 bg-primary text-white font-semibold rounded-full hover:bg-primary-dark transition-all"
               >

@@ -1,4 +1,5 @@
 import { Navigation, Footer, CookieConsent } from "@/components/layout";
+import { getArticles } from "@/lib/articles";
 import {
   Hero,
   Statistics,
@@ -15,7 +16,7 @@ import {
 export default function Home() {
   return (
     <>
-      <Navigation />
+      <Navigation showArticles={getArticles().length > 0} />
 
       <main>
         <Hero />

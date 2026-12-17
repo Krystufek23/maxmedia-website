@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navigation, Footer } from "@/components/layout";
+import { getArticles } from "@/lib/articles";
 import { Container } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function PrivacyPolicyPage() {
   return (
     <>
-      <Navigation />
+      <Navigation showArticles={getArticles().length > 0} solid />
 
       <main className="pt-32 pb-20">
         <Container size="narrow">

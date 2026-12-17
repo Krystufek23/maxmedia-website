@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Navigation, Footer } from "@/components/layout";
+import { getArticles } from "@/lib/articles";
 import { Container } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -34,7 +35,7 @@ const cookieTable = [
 export default function CookiesPage() {
   return (
     <>
-      <Navigation />
+      <Navigation showArticles={getArticles().length > 0} solid />
 
       <main className="pt-32 pb-20">
         <Container size="narrow">
