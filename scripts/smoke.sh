@@ -7,7 +7,7 @@ CURL=(curl -s -m 30 "$@")
 fail=0
 check() { if [ "$1" = "$2" ]; then echo "OK   $3"; else echo "FAIL $3 (got $1, want $2)"; fail=1; fi; }
 
-for p in / /cookies /ochrana-osobnich-udaju /robots.txt /sitemap.xml /llms.txt; do
+for p in / /z-praxe /cookies /ochrana-osobnich-udaju /robots.txt /sitemap.xml /llms.txt; do
   code=$("${CURL[@]}" -o /dev/null -w "%{http_code}" "$BASE$p"); check "$code" 200 "GET $p"
 done
 code=$("${CURL[@]}" -o /dev/null -w "%{http_code}" "$BASE/neexistuje-xyz"); check "$code" 404 "GET 404 page"

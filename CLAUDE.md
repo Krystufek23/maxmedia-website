@@ -39,6 +39,15 @@ Postup každé změny:
 
 Smoke test (`scripts/smoke.sh`) ověřuje: všechny stránky vrací 200 (`/`, `/cookies`, `/ochrana-osobnich-udaju`, `/robots.txt`, `/sitemap.xml`, `/llms.txt`), neexistující stránka 404, klíčové texty sekcí, GA měřicí ID a JSON-LD na úvodní stránce, a že se načte každý obrázek z HTML. Mění-li se texty sekcí nebo loga, uprav seznam kontrolovaných textů ve skriptu ve stejném commitu. Preview za Vercel přihlášením skript z příkazové řádky neotevře – tam stejné kontroly přes přihlášený prohlížeč nebo Vercel MCP. SVG loga jdou mimo `/_next/image` (optimalizátor na ně vrací 400 záměrně), chyby z `vercel.live/feedback.js` patří Vercel toolbaru, ne webu.
 
+## Rubrika Z praxe
+
+Krátké články na `/z-praxe`. Každý článek je jeden soubor `content/z-praxe/RRRR-MM-DD-slug.md` s hlavičkou `title`, `date`, `perex` (vzor v `content/z-praxe/_SABLONA.md`; soubory začínající `_` web ignoruje). Text v jednoduchém markdownu: odstavce, `##`/`###`, odrážky, tučně, kurzíva, odkazy. Víc renderer (`components/ui/Markdown.tsx`) neumí a HTML nepouští.
+
+- Odkaz „Z praxe“ v menu a záznamy v sitemapě se objeví samy, jakmile je v rubrice první článek.
+- Koncepty článků vznikají v AI dílně (`_agentura/obsah/`), do repozitáře jde až schválený text. Repozitář je veřejný, rozpracovaný koncept ani poznámky o klientovi sem nepatří.
+- Zveřejnit jen to, co klient dovolil zveřejnit.
+- Nový článek = běžná změna podle postupu v Nasazení (větev `dev`, náhled, PR do `main` s Kryštofovým souhlasem).
+
 ## Zákazy
 
 - **Necommitovat a nepushovat bez výslovného pokynu, do `main` jen přes PR.** Důvod: push do `main` je okamžitě produkce. Hlídá jen tohle pravidlo, v `.claude/settings.json` není žádný `deny`.

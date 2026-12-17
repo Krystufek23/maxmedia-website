@@ -11,12 +11,12 @@ function openCookieSettings() {
 
 const footerLinks = {
   navigation: [
-    { href: "#uvod", label: "Úvod" },
-    { href: "#o-nas", label: "O nás" },
-    { href: "#tym", label: "Tým" },
-    { href: "#sluzby", label: "Služby" },
-    { href: "#reference", label: "Reference" },
-    { href: "#kontakt", label: "Kontakt" },
+    { href: "/#uvod", label: "Úvod" },
+    { href: "/#o-nas", label: "O nás" },
+    { href: "/#tym", label: "Tým" },
+    { href: "/#sluzby", label: "Služby" },
+    { href: "/#reference", label: "Reference" },
+    { href: "/#kontakt", label: "Kontakt" },
   ],
   legal: [
     { href: "/ochrana-osobnich-udaju", label: "Ochrana osobních údajů" },
